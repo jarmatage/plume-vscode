@@ -1,0 +1,13 @@
+node_modules/
+/dist
+/server/
+/out
+/.vscode-test
+*.vsix
+
+# Claude Code local state
+.claude/settings.local.json
+.claude/.gate-*
+
+# Planning notes, which are not public
+/.planning/

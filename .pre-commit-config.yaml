@@ -1,0 +1,23 @@
+# Run by prek (or pre-commit) on `git commit`; the hooks reuse the just recipes.
+
+# The recipes below do not read these; a commit of only such files skips them.
+exclude: '\.md$'
+
+repos:
+  - repo: local
+    hooks:
+      - id: fmt-check
+        name: just fmt-check
+        entry: just fmt-check
+        language: system
+        pass_filenames: false
+      - id: lint
+        name: just lint
+        entry: just lint
+        language: system
+        pass_filenames: false
+      - id: typecheck
+        name: just typecheck
+        entry: just typecheck
+        language: system
+        pass_filenames: false

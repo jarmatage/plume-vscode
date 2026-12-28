@@ -1,0 +1,48 @@
+>set a 1
+       ^ constant.numeric.tcl
+>set a -1
+       ^^ constant.numeric.tcl
+>set a +1.5
+       ^^^^ constant.numeric.tcl
+>set a .5
+       ^^ constant.numeric.tcl
+>set a 5.
+       ^^ constant.numeric.tcl
+>set a 1e9
+       ^^^ constant.numeric.tcl
+>set a 1.5e-12
+       ^^^^^^^ constant.numeric.tcl
+>set a 0xFF
+       ^^^^ constant.numeric.tcl
+>set a 0b101
+       ^^^^^ constant.numeric.tcl
+>set a 0o17
+       ^^^^ constant.numeric.tcl
+>expr {1+2}
+      ^ punctuation.section.braces.tcl
+       ^ constant.numeric.tcl
+         ^ constant.numeric.tcl
+          ^ punctuation.section.braces.tcl
+>expr {$a*2.5}
+      ^ punctuation.section.braces.tcl
+       ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+        ^ variable.other.readwrite.tcl
+          ^^^ constant.numeric.tcl
+             ^ punctuation.section.braces.tcl
+>place 0.5 {1 2 3.5}
+       ^^^ constant.numeric.tcl
+           ^ punctuation.section.braces.tcl
+            ^ constant.numeric.tcl
+              ^ constant.numeric.tcl
+                ^^^ constant.numeric.tcl
+                   ^ punctuation.section.braces.tcl
+>set a M1
+>set a 1.2.3
+>set a 10ns
+>set a 10:30
+>set a 2026-12-24
+>set a u1/2
+>set a net#1
+>set a $1
+       ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+        ^ variable.other.readwrite.tcl

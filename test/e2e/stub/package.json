@@ -1,0 +1,10 @@
+{
+  "name": "stub",
+  "description": "What the test runner loads in place of the checkout, so that the installed extension is tested",
+  "version": "0.0.0",
+  "publisher": "jarmatage",
+  "private": true,
+  "engines": {
+    "vscode": "^1.101.0"
+  }
+}

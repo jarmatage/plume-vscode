@@ -1,0 +1,13 @@
+# Nothing goes into the .vsix but what is named here.
+**
+!package.json
+!README.md
+!CHANGELOG.md
+!icon.png
+!LICENSE
+!language-configuration.json
+!syntaxes/*.json
+!dist/extension.js
+!dist/THIRD-PARTY-LICENSES.txt
+!server/plume
+!server/THIRD-PARTY-LICENSES.txt

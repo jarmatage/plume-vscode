@@ -1,0 +1,259 @@
+{
+  "name": "Tcl",
+  "scopeName": "source.tcl",
+  "patterns": [
+    {
+      "include": "#script"
+    }
+  ],
+  "repository": {
+    "script": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#proc"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#clause"
+        },
+        {
+          "include": "#odd-quote"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#variable"
+        },
+        {
+          "include": "#escape"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#bracket"
+        }
+      ]
+    },
+    "comment": {
+      "comment": "The # is a comment only where a command can start. After a { on the same line it needs a space, or {#ff0000} would be one. A \\ at the end continues it.",
+      "name": "comment.line.number-sign.tcl",
+      "begin": "(?:^\\s*|(?<=;)\\s*|(?<=\\{)\\s+)(#)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.comment.tcl"
+        }
+      },
+      "end": "(?=\\n)",
+      "patterns": [
+        {
+          "match": "\\\\(?:.|\\n)"
+        }
+      ]
+    },
+    "continuation": {
+      "comment": "The next line starts no command. The end takes a # there, which is a word, and in column 0 a letter, so that ^ in the other rules doesn't match.",
+      "begin": "(\\\\)\\n",
+      "beginCaptures": {
+        "1": {
+          "name": "constant.character.escape.tcl"
+        }
+      },
+      "end": "^(?:\\s+#?|[#A-Za-z:])?"
+    },
+    "proc": {
+      "match": "(?:^|(?<=[;\\[{]))\\s*(proc)\\s+([^\\s{}$\\[\\]\";\\\\]+)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.tcl"
+        },
+        "2": {
+          "name": "entity.name.function.tcl"
+        }
+      }
+    },
+    "keyword": {
+      "comment": "plume's own list, KEYWORDS in plume-analysis/src/tokens.rs.",
+      "match": "(?:^|(?<=[;\\[{]))\\s*((?:::)?(?:break|catch|constructor|continue|destructor|error|export|filter|for|foreach|forward|global|if|lmap|method|mixin|namespace|next|nextto|oo::class|oo::define|oo::objdefine|proc|return|superclass|switch|tailcall|throw|try|unexport|uplevel|upvar|variable|while))(?=[\\s;\\]}])",
+      "captures": {
+        "1": {
+          "name": "keyword.control.tcl"
+        }
+      }
+    },
+    "clause": {
+      "match": "(?<=\\})\\s+(else|elseif|finally|on|then|trap)(?=\\s)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.tcl"
+        }
+      }
+    },
+    "odd-quote": {
+      "comment": "A braced word on one line with an odd number of quotes, such as {\"} or {[^\"]}, is data: none of them opens a string, which would run on into the code below.",
+      "match": "(\\{)((?:[^{}\"\\\\\\n]|\\\\.)*\"(?:(?:[^{}\"\\\\\\n]|\\\\.)*\"(?:[^{}\"\\\\\\n]|\\\\.)*\")*(?:[^{}\"\\\\\\n]|\\\\.)*)(\\})(?=[\\s\\]};)])",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.braces.tcl"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "#variable"
+            },
+            {
+              "include": "#escape"
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.section.braces.tcl"
+        }
+      }
+    },
+    "string": {
+      "comment": "Only a \" that starts a word opens a string.",
+      "name": "string.quoted.double.tcl",
+      "begin": "(?:(?<![^\\s\\[{(;,=<>!?:&|])|(?<=\\{\\*\\}))\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.tcl"
+        }
+      },
+      "end": "\"",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.tcl"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#escape"
+        },
+        {
+          "include": "#variable"
+        },
+        {
+          "include": "#substitution"
+        }
+      ]
+    },
+    "substitution": {
+      "comment": "meta.embedded makes VS Code count its brackets again.",
+      "name": "meta.embedded.line.tcl",
+      "begin": "\\[",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.brackets.tcl"
+        }
+      },
+      "end": "\\]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.brackets.tcl"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#substitution"
+        },
+        {
+          "include": "#script"
+        }
+      ]
+    },
+    "variable": {
+      "patterns": [
+        {
+          "name": "variable.other.readwrite.tcl",
+          "match": "(\\$)\\{[^}\\n]*\\}",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.tcl"
+            }
+          }
+        },
+        {
+          "begin": "((\\$)(?:[A-Za-z0-9_]|::+)*)(\\()",
+          "beginCaptures": {
+            "1": {
+              "name": "variable.other.readwrite.tcl"
+            },
+            "2": {
+              "name": "punctuation.definition.variable.tcl"
+            },
+            "3": {
+              "name": "punctuation.section.parens.tcl"
+            }
+          },
+          "end": "(\\))|(?=\\n)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.section.parens.tcl"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#escape"
+            },
+            {
+              "include": "#variable"
+            },
+            {
+              "include": "#substitution"
+            }
+          ]
+        },
+        {
+          "name": "variable.other.readwrite.tcl",
+          "match": "(\\$)(?:[A-Za-z0-9_]|::+)+",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.tcl"
+            }
+          }
+        }
+      ]
+    },
+    "escape": {
+      "name": "constant.character.escape.tcl",
+      "match": "\\\\(?:x[0-9A-Fa-f]{1,2}|u[0-9A-Fa-f]{1,4}|U[0-9A-Fa-f]{1,8}|[0-7]{1,3}|.)"
+    },
+    "number": {
+      "name": "constant.numeric.tcl",
+      "match": "(?<![\\w$.:/#-])[-+]?(?:0[xX][0-9A-Fa-f]+|0[bB][01]+|0[oO][0-7]+|(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-+]?\\d+)?)(?![\\w.:/#-])"
+    },
+    "operator": {
+      "name": "keyword.operator.tcl",
+      "match": "(?<=\\s)(?:[=!<>]=|&&|\\|\\||eq|ne)(?=\\s)"
+    },
+    "bracket": {
+      "patterns": [
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.braces.tcl"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.tcl"
+        },
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.tcl"
+        }
+      ]
+    }
+  }
+}

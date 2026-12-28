@@ -1,0 +1,52 @@
+>f {a} [g] (h)
+   ^ punctuation.section.braces.tcl
+     ^ punctuation.section.braces.tcl
+       ^ punctuation.section.brackets.tcl
+         ^ punctuation.section.brackets.tcl
+           ^ punctuation.section.parens.tcl
+             ^ punctuation.section.parens.tcl
+>f {a {b [c {d}] }}
+   ^ punctuation.section.braces.tcl
+      ^ punctuation.section.braces.tcl
+         ^ punctuation.section.brackets.tcl
+            ^ punctuation.section.braces.tcl
+              ^ punctuation.section.braces.tcl
+               ^ punctuation.section.brackets.tcl
+                 ^ punctuation.section.braces.tcl
+                  ^ punctuation.section.braces.tcl
+>f \{ \} \[ \] \( \)
+   ^^ constant.character.escape.tcl
+      ^^ constant.character.escape.tcl
+         ^^ constant.character.escape.tcl
+            ^^ constant.character.escape.tcl
+               ^^ constant.character.escape.tcl
+                  ^^ constant.character.escape.tcl
+>f [g [h]] {
+   ^ punctuation.section.brackets.tcl
+      ^ punctuation.section.brackets.tcl
+        ^ punctuation.section.brackets.tcl
+         ^ punctuation.section.brackets.tcl
+           ^ punctuation.section.braces.tcl
+>}
+ ^ punctuation.section.braces.tcl
+>f "{ [g {a}] }"
+   ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+    ^^ string.quoted.double.tcl
+      ^ string.quoted.double.tcl meta.embedded.line.tcl punctuation.section.brackets.tcl
+       ^^ string.quoted.double.tcl meta.embedded.line.tcl
+         ^ string.quoted.double.tcl meta.embedded.line.tcl punctuation.section.braces.tcl
+          ^ string.quoted.double.tcl meta.embedded.line.tcl
+           ^ string.quoted.double.tcl meta.embedded.line.tcl punctuation.section.braces.tcl
+            ^ string.quoted.double.tcl meta.embedded.line.tcl punctuation.section.brackets.tcl
+             ^^ string.quoted.double.tcl
+               ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+># { [ (
+ ^ comment.line.number-sign.tcl punctuation.definition.comment.tcl
+  ^^^^^^ comment.line.number-sign.tcl
+>f {unbalanced
+   ^ punctuation.section.braces.tcl
+>if 1 {}
+ ^^ keyword.control.tcl
+    ^ constant.numeric.tcl
+      ^ punctuation.section.braces.tcl
+       ^ punctuation.section.braces.tcl

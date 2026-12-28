@@ -1,0 +1,78 @@
+>puts $a
+      ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+       ^ variable.other.readwrite.tcl
+>puts $a_1$b
+      ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+       ^^^ variable.other.readwrite.tcl
+          ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+           ^ variable.other.readwrite.tcl
+>puts ${a b}
+      ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+       ^^^^^ variable.other.readwrite.tcl
+>puts ${ns::arr(x y)}
+      ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+       ^^^^^^^^^^^^^^ variable.other.readwrite.tcl
+>puts $ns::a
+      ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+       ^^^^^ variable.other.readwrite.tcl
+>puts $::a
+      ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+       ^^^ variable.other.readwrite.tcl
+>puts $a:b
+      ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+       ^ variable.other.readwrite.tcl
+>puts $a(1)
+      ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+       ^ variable.other.readwrite.tcl
+        ^ punctuation.section.parens.tcl
+          ^ punctuation.section.parens.tcl
+>puts $a($i,$j)
+      ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+       ^ variable.other.readwrite.tcl
+        ^ punctuation.section.parens.tcl
+         ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+          ^ variable.other.readwrite.tcl
+            ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+             ^ variable.other.readwrite.tcl
+              ^ punctuation.section.parens.tcl
+>puts $a([f $b(c)])
+      ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+       ^ variable.other.readwrite.tcl
+        ^ punctuation.section.parens.tcl
+         ^ meta.embedded.line.tcl punctuation.section.brackets.tcl
+          ^^ meta.embedded.line.tcl
+            ^ meta.embedded.line.tcl variable.other.readwrite.tcl punctuation.definition.variable.tcl
+             ^ meta.embedded.line.tcl variable.other.readwrite.tcl
+              ^ meta.embedded.line.tcl punctuation.section.parens.tcl
+               ^ meta.embedded.line.tcl
+                ^ meta.embedded.line.tcl punctuation.section.parens.tcl
+                 ^ meta.embedded.line.tcl punctuation.section.brackets.tcl
+                  ^ punctuation.section.parens.tcl
+>puts $a(\))
+      ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+       ^ variable.other.readwrite.tcl
+        ^ punctuation.section.parens.tcl
+         ^^ constant.character.escape.tcl
+           ^ punctuation.section.parens.tcl
+>puts $(empty)
+      ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+       ^ punctuation.section.parens.tcl
+             ^ punctuation.section.parens.tcl
+>puts $a.b
+      ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+       ^ variable.other.readwrite.tcl
+>puts $
+>puts \$a
+      ^^ constant.character.escape.tcl
+>puts $env(HOME)/lib-$version.db
+      ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+       ^^^ variable.other.readwrite.tcl
+          ^ punctuation.section.parens.tcl
+               ^ punctuation.section.parens.tcl
+                     ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+                      ^^^^^^^ variable.other.readwrite.tcl
+>puts $a(unclosed
+      ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+       ^ variable.other.readwrite.tcl
+        ^ punctuation.section.parens.tcl
+>puts done

@@ -1,0 +1,137 @@
+{
+  "name": "plume-tcl",
+  "displayName": "plume for Tcl",
+  "description": "Findings, formatting and navigation for Tcl 8.6, from the plume language server",
+  "version": "0.1.0",
+  "publisher": "jarmatage",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jarmatage/plume-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jarmatage/plume-vscode/issues"
+  },
+  "homepage": "https://github.com/jarmatage/plume-vscode#readme",
+  "icon": "icon.png",
+  "keywords": [
+    "tcl",
+    "eda",
+    "sdc",
+    "upf",
+    "language server"
+  ],
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Formatters"
+  ],
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onLanguage:tcl"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "plume reads the files of the workspace from disk."
+    },
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "The workspace's value of `plume.path` is ignored until the workspace is trusted.",
+      "restrictedConfigurations": [
+        "plume.path"
+      ]
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "tcl",
+        "aliases": [
+          "Tcl",
+          "tcl"
+        ],
+        "extensions": [
+          ".tcl",
+          ".tm",
+          ".sdc",
+          ".upf"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "tcl",
+        "scopeName": "source.tcl",
+        "path": "./syntaxes/tcl.tmLanguage.json",
+        "unbalancedBracketScopes": [
+          "constant.character.escape.tcl"
+        ]
+      }
+    ],
+    "configurationDefaults": {
+      "[tcl]": {
+        "editor.semanticHighlighting.enabled": true
+      }
+    },
+    "commands": [
+      {
+        "command": "plume.restart",
+        "title": "Restart Server",
+        "category": "plume"
+      }
+    ],
+    "configuration": {
+      "title": "plume",
+      "properties": {
+        "plume.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "The `plume` program to run: an absolute path, or one that starts with `~/`. If it is empty, the one that comes with the extension is used."
+        },
+        "plume.trace.server": {
+          "type": "string",
+          "enum": [
+            "messages",
+            "compact",
+            "verbose"
+          ],
+          "enumDescriptions": [
+            "The name of each message.",
+            "Each message with its content on one line.",
+            "Each message with its content."
+          ],
+          "default": "messages",
+          "scope": "window",
+          "markdownDescription": "How much of each message between VS Code and the server is traced. Tracing starts when the log level of the output channel \"plume\" is set to Trace."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/mocha": "10.0.10",
+    "@types/node": "22.20.8",
+    "@types/vscode": "1.101.0",
+    "@vscode/test-cli": "0.0.16",
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "mocha": "12.0.3",
+    "typescript": "7.1.2",
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.4.1"
+  },
+  "dependencies": {
+    "vscode-languageclient": "12.0.0"
+  }
+}

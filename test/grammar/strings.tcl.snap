@@ -1,0 +1,151 @@
+>puts "plain"
+      ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+       ^^^^^ string.quoted.double.tcl
+            ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+>puts "$name and ${other name} and $ns::name($i)"
+      ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+       ^ string.quoted.double.tcl variable.other.readwrite.tcl punctuation.definition.variable.tcl
+        ^^^^ string.quoted.double.tcl variable.other.readwrite.tcl
+            ^^^^^ string.quoted.double.tcl
+                 ^ string.quoted.double.tcl variable.other.readwrite.tcl punctuation.definition.variable.tcl
+                  ^^^^^^^^^^^^ string.quoted.double.tcl variable.other.readwrite.tcl
+                              ^^^^^ string.quoted.double.tcl
+                                   ^ string.quoted.double.tcl variable.other.readwrite.tcl punctuation.definition.variable.tcl
+                                    ^^^^^^^^ string.quoted.double.tcl variable.other.readwrite.tcl
+                                            ^ string.quoted.double.tcl punctuation.section.parens.tcl
+                                             ^ string.quoted.double.tcl variable.other.readwrite.tcl punctuation.definition.variable.tcl
+                                              ^ string.quoted.double.tcl variable.other.readwrite.tcl
+                                               ^ string.quoted.double.tcl punctuation.section.parens.tcl
+                                                ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+>puts "a \"quote\", \$5, \n, \x41, \u00e9, \101"
+      ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+       ^^ string.quoted.double.tcl
+         ^^ string.quoted.double.tcl constant.character.escape.tcl
+           ^^^^^ string.quoted.double.tcl
+                ^^ string.quoted.double.tcl constant.character.escape.tcl
+                  ^^ string.quoted.double.tcl
+                    ^^ string.quoted.double.tcl constant.character.escape.tcl
+                      ^^^ string.quoted.double.tcl
+                         ^^ string.quoted.double.tcl constant.character.escape.tcl
+                           ^^ string.quoted.double.tcl
+                             ^^^^ string.quoted.double.tcl constant.character.escape.tcl
+                                 ^^ string.quoted.double.tcl
+                                   ^^^^^^ string.quoted.double.tcl constant.character.escape.tcl
+                                         ^^ string.quoted.double.tcl
+                                           ^^^^ string.quoted.double.tcl constant.character.escape.tcl
+                                               ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+>puts "call [f $a "inner [g {x}]" ] end"
+      ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+       ^^^^^ string.quoted.double.tcl
+            ^ string.quoted.double.tcl meta.embedded.line.tcl punctuation.section.brackets.tcl
+             ^^ string.quoted.double.tcl meta.embedded.line.tcl
+               ^ string.quoted.double.tcl meta.embedded.line.tcl variable.other.readwrite.tcl punctuation.definition.variable.tcl
+                ^ string.quoted.double.tcl meta.embedded.line.tcl variable.other.readwrite.tcl
+                 ^ string.quoted.double.tcl meta.embedded.line.tcl
+                  ^ string.quoted.double.tcl meta.embedded.line.tcl string.quoted.double.tcl punctuation.definition.string.begin.tcl
+                   ^^^^^^ string.quoted.double.tcl meta.embedded.line.tcl string.quoted.double.tcl
+                         ^ string.quoted.double.tcl meta.embedded.line.tcl string.quoted.double.tcl meta.embedded.line.tcl punctuation.section.brackets.tcl
+                          ^^ string.quoted.double.tcl meta.embedded.line.tcl string.quoted.double.tcl meta.embedded.line.tcl
+                            ^ string.quoted.double.tcl meta.embedded.line.tcl string.quoted.double.tcl meta.embedded.line.tcl punctuation.section.braces.tcl
+                             ^ string.quoted.double.tcl meta.embedded.line.tcl string.quoted.double.tcl meta.embedded.line.tcl
+                              ^ string.quoted.double.tcl meta.embedded.line.tcl string.quoted.double.tcl meta.embedded.line.tcl punctuation.section.braces.tcl
+                               ^ string.quoted.double.tcl meta.embedded.line.tcl string.quoted.double.tcl meta.embedded.line.tcl punctuation.section.brackets.tcl
+                                ^ string.quoted.double.tcl meta.embedded.line.tcl string.quoted.double.tcl punctuation.definition.string.end.tcl
+                                 ^ string.quoted.double.tcl meta.embedded.line.tcl
+                                  ^ string.quoted.double.tcl meta.embedded.line.tcl punctuation.section.brackets.tcl
+                                   ^^^^ string.quoted.double.tcl
+                                       ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+>puts "two
+      ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+       ^^^ string.quoted.double.tcl
+>lines"
+ ^^^^^ string.quoted.double.tcl
+      ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+>puts "continued \
+      ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+       ^^^^^^^^^^^ string.quoted.double.tcl
+>    line"
+ ^^^^^^^^ string.quoted.double.tcl
+         ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+>puts {no "string" of its own: "$a"}
+      ^ punctuation.section.braces.tcl
+          ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+           ^^^^^^ string.quoted.double.tcl
+                 ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+                               ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+                                ^ string.quoted.double.tcl variable.other.readwrite.tcl punctuation.definition.variable.tcl
+                                 ^ string.quoted.double.tcl variable.other.readwrite.tcl
+                                  ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+                                   ^ punctuation.section.braces.tcl
+>puts [f "a"]
+      ^ punctuation.section.brackets.tcl
+         ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+          ^ string.quoted.double.tcl
+           ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+            ^ punctuation.section.brackets.tcl
+>if {$a eq "x" || $a=="y"} {}
+ ^^ keyword.control.tcl
+    ^ punctuation.section.braces.tcl
+     ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+      ^ variable.other.readwrite.tcl
+        ^^ keyword.operator.tcl
+           ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+            ^ string.quoted.double.tcl
+             ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+               ^^ keyword.operator.tcl
+                  ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+                   ^ variable.other.readwrite.tcl
+                      ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+                       ^ string.quoted.double.tcl
+                        ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+                         ^ punctuation.section.braces.tcl
+                           ^ punctuation.section.braces.tcl
+                            ^ punctuation.section.braces.tcl
+>f {*}"a b"
+   ^ punctuation.section.braces.tcl
+     ^ punctuation.section.braces.tcl
+      ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+       ^^^ string.quoted.double.tcl
+          ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+>string map {{"} {}} $a
+            ^ punctuation.section.braces.tcl
+             ^ punctuation.section.braces.tcl
+               ^ punctuation.section.braces.tcl
+                 ^ punctuation.section.braces.tcl
+                  ^ punctuation.section.braces.tcl
+                   ^ punctuation.section.braces.tcl
+                     ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+                      ^ variable.other.readwrite.tcl
+>regexp {[^"]+} $a
+        ^ punctuation.section.braces.tcl
+              ^ punctuation.section.braces.tcl
+                ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+                 ^ variable.other.readwrite.tcl
+>puts a"b
+>puts done
+>puts "a brace { and # and if"
+      ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+       ^^^^^^^^^^^^^^^^^^^^^^ string.quoted.double.tcl
+                             ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+>puts ""
+      ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+       ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+>regexp {":\s*[\{\[]$a} $b
+        ^ punctuation.section.braces.tcl
+           ^^ constant.character.escape.tcl
+               ^^ constant.character.escape.tcl
+                 ^^ constant.character.escape.tcl
+                    ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+                     ^ variable.other.readwrite.tcl
+                      ^ punctuation.section.braces.tcl
+                        ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+                         ^ variable.other.readwrite.tcl
+>puts {"two" " quotes"}
+      ^ punctuation.section.braces.tcl
+       ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+        ^^^ string.quoted.double.tcl
+           ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+             ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+              ^^^^^^^ string.quoted.double.tcl
+                     ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+                      ^ punctuation.section.braces.tcl

@@ -1,0 +1,65 @@
+># a whole line
+ ^ comment.line.number-sign.tcl punctuation.definition.comment.tcl
+  ^^^^^^^^^^^^^ comment.line.number-sign.tcl
+>    # indented
+ ^^^^ comment.line.number-sign.tcl
+     ^ comment.line.number-sign.tcl punctuation.definition.comment.tcl
+      ^^^^^^^^^ comment.line.number-sign.tcl
+>set a 1 ;# after a semicolon
+       ^ constant.numeric.tcl
+          ^ comment.line.number-sign.tcl punctuation.definition.comment.tcl
+           ^^^^^^^^^^^^^^^^^^ comment.line.number-sign.tcl
+>set a 1 ; # after a semicolon and a space
+       ^ constant.numeric.tcl
+          ^ comment.line.number-sign.tcl
+           ^ comment.line.number-sign.tcl punctuation.definition.comment.tcl
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.number-sign.tcl
+>set a 1 # an argument
+       ^ constant.numeric.tcl
+>proc f {} { # after a brace and a space
+ ^^^^ keyword.control.tcl
+      ^ entity.name.function.tcl
+        ^ punctuation.section.braces.tcl
+         ^ punctuation.section.braces.tcl
+           ^ punctuation.section.braces.tcl
+            ^ comment.line.number-sign.tcl
+             ^ comment.line.number-sign.tcl punctuation.definition.comment.tcl
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.number-sign.tcl
+>    # in a body
+ ^^^^ comment.line.number-sign.tcl
+     ^ comment.line.number-sign.tcl punctuation.definition.comment.tcl
+      ^^^^^^^^^^ comment.line.number-sign.tcl
+>}
+ ^ punctuation.section.braces.tcl
+>set colour {#ff0000}
+            ^ punctuation.section.braces.tcl
+                    ^ punctuation.section.braces.tcl
+>set b a#b
+>set c \#escaped
+       ^^ constant.character.escape.tcl
+>set d "a # b"
+       ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+        ^^^^^ string.quoted.double.tcl
+             ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+># continued \
+ ^ comment.line.number-sign.tcl punctuation.definition.comment.tcl
+  ^^^^^^^^^^^ comment.line.number-sign.tcl
+             ^ comment.line.number-sign.tcl
+>  puts "still the comment" \
+ ^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.number-sign.tcl
+                            ^ comment.line.number-sign.tcl
+>  # and still
+ ^^^^^^^^^^^^^ comment.line.number-sign.tcl
+># an even number of backslashes ends it \\
+ ^ comment.line.number-sign.tcl punctuation.definition.comment.tcl
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.number-sign.tcl
+                                         ^^ comment.line.number-sign.tcl
+>puts done
+>foo a \
+       ^ constant.character.escape.tcl
+>    # an argument on a continued line
+>foo b
+>set e [ # none, by choice
+       ^ punctuation.section.brackets.tcl
+>]
+ ^ punctuation.section.brackets.tcl

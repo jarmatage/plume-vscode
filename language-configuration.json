@@ -1,0 +1,65 @@
+{
+  "comments": {
+    "lineComment": "#"
+  },
+  "brackets": [["{", "}"], ["[", "]"], ["(", ")"]],
+  "autoClosingPairs": [
+    {
+      "open": "{",
+      "close": "}"
+    },
+    {
+      "open": "[",
+      "close": "]"
+    },
+    {
+      "open": "(",
+      "close": ")"
+    },
+    {
+      "open": "\"",
+      "close": "\"",
+      "notIn": ["string", "comment"]
+    }
+  ],
+  "autoCloseBefore": ";:.,=}])>\" \n\t",
+  "surroundingPairs": [["{", "}"], ["[", "]"], ["(", ")"], ["\"", "\""]],
+  "wordPattern": "(?:::)?\\w+(?:::\\w+)*",
+  "onEnterRules": [
+    {
+      "beforeText": "^\\s*#",
+      "action": {
+        "indent": "none"
+      }
+    },
+    {
+      "previousLineText": "^(?!\\s*#).*(?<!\\\\)(?:\\\\\\\\)*\\\\$",
+      "beforeText": "^(?!\\s*[\\]}]).*\\{\\s*$",
+      "afterText": "^\\s*\\}",
+      "action": {
+        "indent": "indentOutdent",
+        "removeText": 4
+      }
+    },
+    {
+      "previousLineText": "^(?!\\s*#).*(?<!\\\\)(?:\\\\\\\\)*\\\\$",
+      "beforeText": "^(?!\\s*[\\]}]).*(?:(?<!\\\\)(?:\\\\\\\\)*\\\\$|\\{\\s*$)",
+      "action": {
+        "indent": "none"
+      }
+    },
+    {
+      "beforeText": "(?<!\\\\)(?:\\\\\\\\)*\\\\$",
+      "action": {
+        "indent": "indent"
+      }
+    },
+    {
+      "previousLineText": "^(?!\\s*#).*(?<!\\\\)(?:\\\\\\\\)*\\\\$",
+      "beforeText": "^(?!\\s*[\\]}]).*\\S",
+      "action": {
+        "indent": "outdent"
+      }
+    }
+  ]
+}

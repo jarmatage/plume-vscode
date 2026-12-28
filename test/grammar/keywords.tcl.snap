@@ -1,0 +1,254 @@
+>proc f {a} {
+ ^^^^ keyword.control.tcl
+      ^ entity.name.function.tcl
+        ^ punctuation.section.braces.tcl
+          ^ punctuation.section.braces.tcl
+            ^ punctuation.section.braces.tcl
+>    if {$a} {
+     ^^ keyword.control.tcl
+        ^ punctuation.section.braces.tcl
+         ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+          ^ variable.other.readwrite.tcl
+           ^ punctuation.section.braces.tcl
+             ^ punctuation.section.braces.tcl
+>        return 1
+         ^^^^^^ keyword.control.tcl
+                ^ constant.numeric.tcl
+>    } elseif {$b} {
+     ^ punctuation.section.braces.tcl
+       ^^^^^^ keyword.control.tcl
+              ^ punctuation.section.braces.tcl
+               ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+                ^ variable.other.readwrite.tcl
+                 ^ punctuation.section.braces.tcl
+                   ^ punctuation.section.braces.tcl
+>        break
+         ^^^^^ keyword.control.tcl
+>    } else {
+     ^ punctuation.section.braces.tcl
+       ^^^^ keyword.control.tcl
+            ^ punctuation.section.braces.tcl
+>        continue
+         ^^^^^^^^ keyword.control.tcl
+>    }
+     ^ punctuation.section.braces.tcl
+>}
+ ^ punctuation.section.braces.tcl
+>proc ns::f {} {return}
+ ^^^^ keyword.control.tcl
+      ^^^^^ entity.name.function.tcl
+            ^ punctuation.section.braces.tcl
+             ^ punctuation.section.braces.tcl
+               ^ punctuation.section.braces.tcl
+                ^^^^^^ keyword.control.tcl
+                      ^ punctuation.section.braces.tcl
+>proc $name {} {}
+ ^^^^ keyword.control.tcl
+      ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+       ^^^^ variable.other.readwrite.tcl
+            ^ punctuation.section.braces.tcl
+             ^ punctuation.section.braces.tcl
+               ^ punctuation.section.braces.tcl
+                ^ punctuation.section.braces.tcl
+>::proc g {} {}
+ ^^^^^^ keyword.control.tcl
+          ^ punctuation.section.braces.tcl
+           ^ punctuation.section.braces.tcl
+             ^ punctuation.section.braces.tcl
+              ^ punctuation.section.braces.tcl
+>if {1} then {f} else {g}
+ ^^ keyword.control.tcl
+    ^ punctuation.section.braces.tcl
+     ^ constant.numeric.tcl
+      ^ punctuation.section.braces.tcl
+        ^^^^ keyword.control.tcl
+             ^ punctuation.section.braces.tcl
+               ^ punctuation.section.braces.tcl
+                 ^^^^ keyword.control.tcl
+                      ^ punctuation.section.braces.tcl
+                        ^ punctuation.section.braces.tcl
+>try {f} on error {} {g} trap X {} {h} finally {i}
+ ^^^ keyword.control.tcl
+     ^ punctuation.section.braces.tcl
+       ^ punctuation.section.braces.tcl
+         ^^ keyword.control.tcl
+                  ^ punctuation.section.braces.tcl
+                   ^ punctuation.section.braces.tcl
+                     ^ punctuation.section.braces.tcl
+                       ^ punctuation.section.braces.tcl
+                         ^^^^ keyword.control.tcl
+                                ^ punctuation.section.braces.tcl
+                                 ^ punctuation.section.braces.tcl
+                                   ^ punctuation.section.braces.tcl
+                                     ^ punctuation.section.braces.tcl
+                                       ^^^^^^^ keyword.control.tcl
+                                               ^ punctuation.section.braces.tcl
+                                                 ^ punctuation.section.braces.tcl
+>switch $a {
+ ^^^^^^ keyword.control.tcl
+        ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+         ^ variable.other.readwrite.tcl
+           ^ punctuation.section.braces.tcl
+>    a {f}
+       ^ punctuation.section.braces.tcl
+         ^ punctuation.section.braces.tcl
+>    default {error x}
+             ^ punctuation.section.braces.tcl
+              ^^^^^ keyword.control.tcl
+                     ^ punctuation.section.braces.tcl
+>}
+ ^ punctuation.section.braces.tcl
+>foreach x [lmap y $z {next}] {}
+ ^^^^^^^ keyword.control.tcl
+           ^ punctuation.section.brackets.tcl
+            ^^^^ keyword.control.tcl
+                   ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+                    ^ variable.other.readwrite.tcl
+                      ^ punctuation.section.braces.tcl
+                       ^^^^ keyword.control.tcl
+                           ^ punctuation.section.braces.tcl
+                            ^ punctuation.section.brackets.tcl
+                              ^ punctuation.section.braces.tcl
+                               ^ punctuation.section.braces.tcl
+>while 1 {if 1 {break};continue}
+ ^^^^^ keyword.control.tcl
+       ^ constant.numeric.tcl
+         ^ punctuation.section.braces.tcl
+          ^^ keyword.control.tcl
+             ^ constant.numeric.tcl
+               ^ punctuation.section.braces.tcl
+                ^^^^^ keyword.control.tcl
+                     ^ punctuation.section.braces.tcl
+                       ^^^^^^^^ keyword.control.tcl
+                               ^ punctuation.section.braces.tcl
+>namespace eval ns { variable a }
+ ^^^^^^^^^ keyword.control.tcl
+                   ^ punctuation.section.braces.tcl
+                     ^^^^^^^^ keyword.control.tcl
+                                ^ punctuation.section.braces.tcl
+>oo::class create C {
+ ^^^^^^^^^ keyword.control.tcl
+                    ^ punctuation.section.braces.tcl
+>    superclass B
+     ^^^^^^^^^^ keyword.control.tcl
+>    constructor {} {next}
+     ^^^^^^^^^^^ keyword.control.tcl
+                 ^ punctuation.section.braces.tcl
+                  ^ punctuation.section.braces.tcl
+                    ^ punctuation.section.braces.tcl
+                     ^^^^ keyword.control.tcl
+                         ^ punctuation.section.braces.tcl
+>    method m {} {}
+     ^^^^^^ keyword.control.tcl
+              ^ punctuation.section.braces.tcl
+               ^ punctuation.section.braces.tcl
+                 ^ punctuation.section.braces.tcl
+                  ^ punctuation.section.braces.tcl
+>}
+ ^ punctuation.section.braces.tcl
+>set if 1
+        ^ constant.numeric.tcl
+>puts proc
+>format -if
+>iffy a
+>if-not a
+>if::not a
+>f \
+   ^ constant.character.escape.tcl
+>    if a
+>f \
+   ^ constant.character.escape.tcl
+>if a
+>expr {$a == 1 && $b != 2 || $c <= 3}
+      ^ punctuation.section.braces.tcl
+       ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+        ^ variable.other.readwrite.tcl
+          ^^ keyword.operator.tcl
+             ^ constant.numeric.tcl
+               ^^ keyword.operator.tcl
+                  ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+                   ^ variable.other.readwrite.tcl
+                     ^^ keyword.operator.tcl
+                        ^ constant.numeric.tcl
+                          ^^ keyword.operator.tcl
+                             ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+                              ^ variable.other.readwrite.tcl
+                                ^^ keyword.operator.tcl
+                                   ^ constant.numeric.tcl
+                                    ^ punctuation.section.braces.tcl
+>expr {$a eq "x" || $b ne "y"}
+      ^ punctuation.section.braces.tcl
+       ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+        ^ variable.other.readwrite.tcl
+          ^^ keyword.operator.tcl
+             ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+              ^ string.quoted.double.tcl
+               ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+                 ^^ keyword.operator.tcl
+                    ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+                     ^ variable.other.readwrite.tcl
+                       ^^ keyword.operator.tcl
+                          ^ string.quoted.double.tcl punctuation.definition.string.begin.tcl
+                           ^ string.quoted.double.tcl
+                            ^ string.quoted.double.tcl punctuation.definition.string.end.tcl
+                             ^ punctuation.section.braces.tcl
+>expr {$a >= 1}
+      ^ punctuation.section.braces.tcl
+       ^ variable.other.readwrite.tcl punctuation.definition.variable.tcl
+        ^ variable.other.readwrite.tcl
+          ^^ keyword.operator.tcl
+             ^ constant.numeric.tcl
+              ^ punctuation.section.braces.tcl
+>get_cells -filter ref==x
+>f a*b - / <
+>catch {a}
+ ^^^^^ keyword.control.tcl
+       ^ punctuation.section.braces.tcl
+         ^ punctuation.section.braces.tcl
+>destructor {}
+ ^^^^^^^^^^ keyword.control.tcl
+            ^ punctuation.section.braces.tcl
+             ^ punctuation.section.braces.tcl
+>export a
+ ^^^^^^ keyword.control.tcl
+>filter a
+ ^^^^^^ keyword.control.tcl
+>for {} 1 {} {}
+ ^^^ keyword.control.tcl
+     ^ punctuation.section.braces.tcl
+      ^ punctuation.section.braces.tcl
+        ^ constant.numeric.tcl
+          ^ punctuation.section.braces.tcl
+           ^ punctuation.section.braces.tcl
+             ^ punctuation.section.braces.tcl
+              ^ punctuation.section.braces.tcl
+>forward a b
+ ^^^^^^^ keyword.control.tcl
+>global a
+ ^^^^^^ keyword.control.tcl
+>mixin a
+ ^^^^^ keyword.control.tcl
+>nextto a
+ ^^^^^^ keyword.control.tcl
+>oo::define C {}
+ ^^^^^^^^^^ keyword.control.tcl
+              ^ punctuation.section.braces.tcl
+               ^ punctuation.section.braces.tcl
+>oo::objdefine c {}
+ ^^^^^^^^^^^^^ keyword.control.tcl
+                 ^ punctuation.section.braces.tcl
+                  ^ punctuation.section.braces.tcl
+>tailcall a
+ ^^^^^^^^ keyword.control.tcl
+>throw X a
+ ^^^^^ keyword.control.tcl
+>unexport a
+ ^^^^^^^^ keyword.control.tcl
+>uplevel 1 {}
+ ^^^^^^^ keyword.control.tcl
+         ^ constant.numeric.tcl
+           ^ punctuation.section.braces.tcl
+            ^ punctuation.section.braces.tcl
+>upvar 1 a b
+ ^^^^^ keyword.control.tcl
+       ^ constant.numeric.tcl
