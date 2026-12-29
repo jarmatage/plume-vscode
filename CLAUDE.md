@@ -37,4 +37,6 @@ Use `just` (bare `just` lists the recipes).
 
 ## Releasing
 
-Set the version with `npm version --no-git-tag-version <version>`, give it a section in `CHANGELOG.md`, which becomes the notes of the release, and tag the commit on `main` with `v<version>`. A version number can't be used again on the Marketplace. If only the job `marketplace` fails, run that job again.
+Set the version with `npm version --no-git-tag-version <version>`, give it a section in `CHANGELOG.md`, which becomes the notes of the release, and tag the commit on `main` with `v<version>`. A version number can't be used again on the Marketplace.
+- If a job fails, run only that job again: a full rerun fails, because the GitHub release already exists.
+- The Marketplace lists a new version only some minutes after the upload. Until then `just published` fails with "not found": wait, and don't publish again.
